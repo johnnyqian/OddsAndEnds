@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskException", "TaskExcept
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TCPStates", "TCPStates\TCPStates.csproj", "{6169A053-2743-4A3F-9415-D796E000C85B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloCouchbase", "HelloCouchbase\HelloCouchbase.csproj", "{29FE822B-BBA2-409E-8CA4-A4780280708E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{6169A053-2743-4A3F-9415-D796E000C85B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6169A053-2743-4A3F-9415-D796E000C85B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6169A053-2743-4A3F-9415-D796E000C85B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
