@@ -96,14 +96,21 @@ namespace HelloCouchbase
             // function (doc, meta) {
             //   emit(doc.type, doc.name);
             // }
-            var viewQuery = sampleBucket.CreateQuery("travel", "findDocByType");
-            viewQuery.Key("airline");
-            viewQuery.Limit(10);
+            var viewQuery = sampleBucket.CreateQuery("travel", "findDocByType")
+                    .Key("airline")
+                    .Limit(10);
 
             var result = sampleBucket.Query<dynamic>(viewQuery);
-            foreach (var row in result.Rows)
+            if (result.Success)
             {
-                Console.WriteLine($"{row.Key}\t{row.Value}");
+                foreach (var row in result.Rows)
+                {
+                    Console.WriteLine($"{row.Key}\t{row.Value}");
+                }
+            }
+            else
+            {
+                Console.WriteLine(result.Message);
             }
 
             ClusterHelper.Close();
