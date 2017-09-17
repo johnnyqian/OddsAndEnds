@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TCPStates", "TCPStates\TCPS
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloCouchbase", "HelloCouchbase\HelloCouchbase.csproj", "{29FE822B-BBA2-409E-8CA4-A4780280708E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Logging.Test", "Common.Logging.Test\Common.Logging.Test.csproj", "{FEE314B2-CCC2-476A-B7ED-681C02A8323F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{29FE822B-BBA2-409E-8CA4-A4780280708E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
