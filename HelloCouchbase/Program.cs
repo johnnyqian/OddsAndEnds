@@ -15,19 +15,6 @@ namespace HelloCouchbase
     {
         static void Main(string[] args)
         {
-            // config for remote Couchbase cluster
-            //var config = new ClientConfiguration();
-            //config.BucketConfigs.Clear();
-            //config.Servers = new List<Uri>(new Uri[] { new Uri("http://iot.uniagro.cn:8091") });
-            //config.BucketConfigs.Add("Session",
-            //    new BucketConfiguration
-            //    {
-            //        BucketName = "Session",
-            //        Username = "",
-            //        Password = "secret"
-            //    }
-            //);
-
             // local cluster will be connected with null configuration
             var Cluster = new Cluster();
 
@@ -111,6 +98,49 @@ namespace HelloCouchbase
             else
             {
                 Console.WriteLine(result.Message);
+            }
+
+            ClusterHelper.Close();
+
+            // config for remote Couchbase cluster
+            config = new ClientConfiguration();
+            config.BucketConfigs.Clear();
+            config.Servers = new List<Uri>{ new Uri("http://iot.uniagro.cn:8091") };
+            config.BucketConfigs.Add("Session",
+                new BucketConfiguration
+                {
+                    BucketName = "Session",
+                    Password = "Secret"
+                }
+            );
+
+            ClusterHelper.Initialize(config);
+
+            var sessionBucket = ClusterHelper.GetBucket("Session");
+
+            var unixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var currentEpoch = (DateTime.UtcNow - unixEpoch).TotalSeconds;
+
+            // using view
+            // create view(_design/general/searchExpiration) as below
+            // function (doc, meta) {
+            //   emit(meta.expiration, null);
+            // }
+            var activeSessionQuery = sessionBucket.CreateQuery("general", "searchExpiration", true)
+                .FullSet()
+                .StartKey(currentEpoch);
+
+            var activeSessionResult = sessionBucket.Query<dynamic>(activeSessionQuery);
+            if (activeSessionResult.Success)
+            {
+                foreach (var row in activeSessionResult.Rows)
+                {
+                    Console.WriteLine($"{row.Key}\t{row.Value}");
+                }
+            }
+            else
+            {
+                Console.WriteLine(activeSessionResult.Message);
             }
 
             ClusterHelper.Close();
