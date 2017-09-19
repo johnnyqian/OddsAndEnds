@@ -12,6 +12,8 @@ namespace TaskException
     {
         static void Main(string[] args)
         {
+            Basic();
+
             HandleExceptions();
 
             try
@@ -27,10 +29,69 @@ namespace TaskException
             NestedExceptions();
         }
 
+        private static async Task Basic()
+        {
+            // No exception will be caught
+            try
+            {
+                Task.Run(() =>
+                {
+                    int z = 0;
+                    int x = 1 / z;
+                });
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+
+            // AggregateException will be caught
+            try
+            {
+                Task.Run(() =>
+                {
+                    int z = 0;
+                    int x = 1 / z;
+                }).Wait();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("{0}:\n   {1}", e.GetType().Name, e.Message);
+            }
+
+            // System.DivideByZeroException will be caught
+            try
+            {
+                await Task.Run(() =>
+                {
+                    int z = 0;
+                    int x = 1 / z;
+                });
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("{0}:\n   {1}", e.GetType().Name, e.Message);
+            }
+
+            // UnauthorizedAccessException  will be caught
+            try
+            {
+                // Start the task.
+                var task = Task.Factory.StartNew(() => Directory.GetFiles(@"C:\", "*.txt", SearchOption.AllDirectories));
+
+                // Await the task.
+                await task;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("{0}:\n   {1}", e.GetType().Name, e.Message);
+            }
+        }
+
         static void HandleExceptions()
         {
             // Use this line to throw UnauthorizedAccessException, which we handle.
-            Task<string[]> task1 = Task<string[]>.Factory.StartNew(() => System.IO.Directory.GetFiles(@"C:\", "*.txt", System.IO.SearchOption.AllDirectories));
+            Task<string[]> task1 = Task<string[]>.Factory.StartNew(() => Directory.GetFiles(@"C:\", "*.txt", SearchOption.AllDirectories));
 
             // Use this line to throw an exception that is not handled. 
             //  Task task1 = Task.Factory.StartNew(() => { throw new IndexOutOfRangeException(); } ); 
