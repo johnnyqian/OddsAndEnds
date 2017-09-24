@@ -1,6 +1,7 @@
 ﻿//Start Using the SDK, https://developer.couchbase.com/documentation/server/current/sdk/dotnet/start-using-sdk.html
 //N1QL from the SDK, https://developer.couchbase.com/documentation/server/current/sdk/dotnet/n1ql-queries-with-sdk.html
 //Linq2Couchbase, https://github.com/couchbaselabs/Linq2Couchbase
+//Couchbase-net-examples, https://github.com/couchbaselabs/couchbase-net-examples
 
 using Couchbase;
 using Couchbase.Configuration.Client;
