@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloCouchbase", "HelloCouc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Logging.Test", "Common.Logging.Test\Common.Logging.Test.csproj", "{FEE314B2-CCC2-476A-B7ED-681C02A8323F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FirstChanceException", "FirstChanceException\FirstChanceException.csproj", "{6EE2BB2C-DDC6-4CE0-9D8D-E9D95F1C66C2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FEE314B2-CCC2-476A-B7ED-681C02A8323F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EE2BB2C-DDC6-4CE0-9D8D-E9D95F1C66C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EE2BB2C-DDC6-4CE0-9D8D-E9D95F1C66C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EE2BB2C-DDC6-4CE0-9D8D-E9D95F1C66C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EE2BB2C-DDC6-4CE0-9D8D-E9D95F1C66C2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
